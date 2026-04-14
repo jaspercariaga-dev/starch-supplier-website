@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Starch Supplier – Pure Taro Starch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple-deep:  #3B1F6E;
+      --purple-mid:   #6B3FA0;
+      --purple-soft:  #A67DD4;
+      --purple-light: #E8D9F7;
+      --purple-pale:  #F6F0FD;
+      --white:        #FFFFFF;
+      --ink:          #1E0D36;
+      --muted:        #7A6690;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 6vw;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--purple-light);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 900; color: var(--purple-deep); }
+    .nav-logo span { color: var(--purple-soft); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--purple-mid); }
+    .nav-cta { background: var(--purple-deep); color: var(--white); padding: 0.55rem 1.4rem; border-radius: 50px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .nav-cta:hover { background: var(--purple-mid); transform: scale(1.03); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; background: var(--purple-pale);
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 7rem 6vw 4rem; gap: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, #C49EE840 0%, transparent 65%); pointer-events: none; }
+    .hero::after  { content: ''; position: absolute; bottom: -150px; left: -150px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, #A67DD420 0%, transparent 65%); pointer-events: none; }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--purple-light); color: var(--purple-mid); font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 50px; margin-bottom: 1.5rem; border: 1px solid #C8A8E8; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 900; line-height: 1.08; color: var(--purple-deep); margin-bottom: 1.4rem; }
+    .hero h1 em { font-style: italic; color: var(--purple-soft); }
+    .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.85; max-width: 480px; margin-bottom: 2.2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--purple-deep); color: var(--white); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.97rem; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .btn-primary:hover { background: var(--purple-mid); transform: translateY(-2px); }
+    .btn-ghost { border: 2px solid var(--purple-light); color: var(--purple-deep); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.97rem; text-decoration: none; transition: border-color 0.2s, transform 0.15s; }
+    .btn-ghost:hover { border-color: var(--purple-soft); transform: translateY(-2px); }
+    .hero-right { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+    .hero-visual { width: 360px; height: 360px; border-radius: 50%; background: linear-gradient(145deg, var(--purple-light), #D8C0F0); display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 30px 80px #7B3FC840; animation: floatY 5s ease-in-out infinite; }
+    .hero-visual-inner { width: 280px; height: 280px; border-radius: 50%; background: linear-gradient(145deg, #EEE0FA, var(--purple-pale)); display: flex; align-items: center; justify-content: center; font-size: 6.5rem; }
+    .float-tag { position: absolute; background: var(--white); border-radius: 14px; padding: 0.6rem 0.9rem; box-shadow: 0 8px 24px #7B3FC828; font-size: 0.8rem; font-weight: 700; color: var(--purple-deep); display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    .float-tag.t1 { top: 24px; right: -10px; }
+    .float-tag.t2 { bottom: 44px; left: -18px; }
+    .float-tag.t3 { top: 50%; right: -28px; transform: translateY(-50%); }
+
+    /* STATS STRIP */
+    .stats-strip { background: var(--purple-deep); padding: 2.5rem 6vw; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--purple-light); }
+    .stat-lbl { font-size: 0.85rem; color: #C9ABEE; margin-top: 0.2rem; }
+
+    /* ABOUT */
+    .about-section { padding: 6rem 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-box { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--purple-light), #D4B0F0); border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 6rem; box-shadow: 12px 20px 60px #6B3FA025; position: relative; }
+    .about-accent { position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; border-radius: 20px; background: var(--purple-deep); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .about-accent strong { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--purple-light); }
+    .about-accent span { font-size: 0.7rem; color: #C9ABEE; text-align: center; line-height: 1.3; }
+    .section-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--purple-soft); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 900; line-height: 1.12; color: var(--purple-deep); margin-bottom: 1.1rem; }
+    .section-body { font-size: 1rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .pill { background: var(--purple-pale); color: var(--purple-mid); border: 1px solid var(--purple-light); font-size: 0.82rem; font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 50px; }
+
+    /* USES */
+    .uses-section { background: var(--purple-pale); padding: 6rem 6vw; }
+    .uses-header { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+    .uses-header .section-body { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-top: 0.5rem; }
+    .uses-tabs { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .tab-btn { padding: 0.6rem 1.6rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: 2px solid var(--purple-light); background: var(--white); color: var(--muted); transition: all 0.2s; }
+    .tab-btn.active { background: var(--purple-deep); color: var(--white); border-color: var(--purple-deep); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .use-card { background: var(--white); border-radius: 20px; padding: 1.8rem; border: 1.5px solid var(--purple-light); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .use-card:hover { border-color: var(--purple-soft); transform: translateY(-4px); box-shadow: 0 16px 40px #6B3FA018; }
+    .use-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--purple-pale); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.1rem; border: 1px solid var(--purple-light); }
+    .use-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--purple-deep); margin-bottom: 0.5rem; }
+    .use-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .use-tip { margin-top: 0.85rem; padding: 0.6rem 0.85rem; background: var(--purple-pale); border-radius: 10px; border-left: 3px solid var(--purple-soft); font-size: 0.8rem; color: var(--purple-mid); font-weight: 600; }
+
+    /* HOW-TO STEPS */
+    .guide-section { padding: 6rem 6vw; }
+    .guide-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+    .guide-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+    .guide-steps::before { content: ''; position: absolute; top: 36px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, var(--purple-light), var(--purple-soft), var(--purple-light)); z-index: 0; }
+    .guide-step { text-align: center; padding: 0 1.5rem; position: relative; z-index: 1; }
+    .step-circle { width: 72px; height: 72px; border-radius: 50%; background: var(--purple-deep); color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; box-shadow: 0 8px 24px #6B3FA035; }
+    .guide-step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--purple-deep); margin-bottom: 0.5rem; }
+    .guide-step p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* RECIPE IDEAS */
+    .recipes-section { background: var(--purple-deep); padding: 5rem 6vw; }
+    .recipes-header { text-align: center; margin-bottom: 3rem; }
+    .recipes-header .section-eyebrow { color: #C9ABEE; }
+    .recipes-header .section-title { color: var(--white); }
+    .recipes-header .section-body { color: #C9ABEE; max-width: 500px; margin: 0.5rem auto 0; font-size: 1rem; line-height: 1.8; }
+    .recipes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; max-width: 920px; margin: 0 auto; }
+    .recipe-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 1.2rem 1rem; text-align: center; transition: background 0.2s, transform 0.2s; }
+    .recipe-chip:hover { background: rgba(255,255,255,0.14); transform: translateY(-3px); }
+    .rc-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .recipe-chip h4 { font-size: 0.92rem; font-weight: 700; color: var(--white); }
+    .recipe-chip p { font-size: 0.78rem; color: #C9ABEE; margin-top: 0.25rem; }
+
+    /* CONTACT */
+    .contact-section { padding: 6rem 6vw; background: var(--purple-pale); }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-inner .section-eyebrow,
+    .contact-inner .section-title { text-align: center; }
+    .contact-inner .section-body { text-align: center; max-width: 480px; margin: 0 auto 2.5rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field label { font-size: 0.85rem; font-weight: 700; color: var(--purple-deep); }
+    .form-field input, .form-field textarea, .form-field select { padding: 0.8rem 1rem; border: 2px solid var(--purple-light); border-radius: 12px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; background: var(--white); color: var(--ink); outline: none; transition: border-color 0.2s; }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--purple-soft); }
+    .form-field textarea { resize: vertical; min-height: 110px; }
+    .form-submit { background: var(--purple-deep); color: var(--white); border: none; padding: 1rem 2.5rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; align-self: center; margin-top: 0.5rem; transition: background 0.2s, transform 0.15s; }
+    .form-submit:hover { background: var(--purple-mid); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: #9B80BB; text-align: center; padding: 2rem 6vw; font-size: 0.88rem; }
+    footer strong { color: var(--purple-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+      .hero-right { display: none; }
+      .about-section { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .guide-steps::before { display: none; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .hero-left > * { animation: fadeUp 0.7s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Starch<span>Supplier</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#uses">Uses</a></li>
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🌿 100% Pure Taro Starch</div>
+    <h1>The <em>Finest</em> Taro<br>Starch for Baking<br>&amp; Cooking.</h1>
+    <p class="hero-desc">Crafted from premium taro root, our starch is a natural, gluten-free thickener loved by bakers, chefs, and food manufacturers across the Philippines.</p>
+    <div class="hero-btns">
+      <a href="#uses" class="btn-primary">See How to Use It</a>
+      <a href="#contact" class="btn-ghost">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-inner">🫚</div>
+      <div class="float-tag t1">🌿 Taro-Based</div>
+      <div class="float-tag t2">✅ Gluten-Free</div>
+      <div class="float-tag t3">🍞 Baker's Favorite</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-lbl">Happy Clients</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Natural Taro Source</div></div>
+  <div class="stat"><div class="stat-num">10+</div><div class="stat-lbl">Years in Business</div></div>
+  <div class="stat"><div class="stat-num">99%</div><div class="stat-lbl">On-Time Delivery</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div style="position:relative;">
+    <div class="about-img-box">🌱
+      <div class="about-accent"><strong>Pure</strong><span>Taro<br>Root</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="section-eyebrow">What Is Taro Starch?</div>
+    <h2 class="section-title">Extracted From Nature's Most Versatile Root</h2>
+    <p class="section-body">Taro starch is derived from the corm of the taro plant (<em>Colocasia esculenta</em>), one of the oldest cultivated crops in Asia. Our starch is cold-processed to preserve its fine, silky texture and neutral flavor — making it ideal for a wide range of culinary applications.</p>
+    <p class="section-body">Unlike corn or potato starch, taro starch produces a clearer gel with a smoother mouthfeel — giving your finished products a premium quality that customers can taste and feel.</p>
+    <div class="pill-list">
+      <span class="pill">Gluten-Free</span>
+      <span class="pill">No Artificial Additives</span>
+      <span class="pill">Fine Powder Texture</span>
+      <span class="pill">Neutral Flavor</span>
+      <span class="pill">High Binding Strength</span>
+      <span class="pill">Clear Gel Quality</span>
+    </div>
+  </div>
+</section>
+
+<!-- BAKING & COOKING USES -->
+<section class="uses-section" id="uses">
+  <div class="uses-header">
+    <div class="section-eyebrow">Applications</div>
+    <h2 class="section-title">Baking &amp; Cooking With Taro Starch</h2>
+    <p class="section-body">Whether you're running a bakery or a restaurant kitchen, taro starch brings silky texture and reliable results every time.</p>
+  </div>
+  <div class="uses-tabs">
+    <button class="tab-btn active" onclick="switchTab('baking', this)">🍞 Baking Uses</button>
+    <button class="tab-btn" onclick="switchTab('cooking', this)">🍲 Cooking Uses</button>
+  </div>
+
+  <!-- BAKING TAB -->
+  <div class="tab-panel active" id="tab-baking">
+    <div class="use-card">
+      <div class="use-icon">🎂</div>
+      <h3>Cakes &amp; Cupcakes</h3>
+      <p>Replace up to 25% of flour with taro starch for an ultra-moist, tender crumb. Keeps cakes soft for longer without preservatives.</p>
+      <div class="use-tip">💡 Tip: Use 2–3 tbsp per cup of flour for a softer texture</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍪</div>
+      <h3>Cookies &amp; Shortbread</h3>
+      <p>Adds a light, crumbly melt-in-your-mouth texture to cookies. Especially popular in polvoron and butter cookies.</p>
+      <div class="use-tip">💡 Tip: Swap 1/4 of flour for taro starch for a crispier snap</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🧁</div>
+      <h3>Gluten-Free Breads</h3>
+      <p>Acts as a binder and texture improver in gluten-free bread recipes — prevents crumbling and improves rise.</p>
+      <div class="use-tip">💡 Tip: Combine with rice flour for best results</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🥐</div>
+      <h3>Pastry &amp; Pie Crusts</h3>
+      <p>Produces flakier, more tender pastry shells. Great for egg tarts, custard pies, and empanada wrappers.</p>
+      <div class="use-tip">💡 Tip: Mix 1:3 ratio taro starch to flour</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍮</div>
+      <h3>Custards &amp; Puddings</h3>
+      <p>Creates silky-smooth, jiggly custards with a glossy finish. Perfect for leche flan bases and milk puddings.</p>
+      <div class="use-tip">💡 Tip: Always dissolve in cold liquid before heating</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍩</div>
+      <h3>Donuts &amp; Fried Pastries</h3>
+      <p>Mixed into dough for extra softness and a light, airy bite. Also reduces oil absorption when used as a coating.</p>
+      <div class="use-tip">💡 Tip: Add 10–15% to donut dough for fluffiness</div>
+    </div>
+  </div>
+
+  <!-- COOKING TAB -->
+  <div class="tab-panel" id="tab-cooking">
+    <div class="use-card">
+      <div class="use-icon">🥘</div>
+      <h3>Soups &amp; Stews</h3>
+      <p>The ultimate thickener for creamy soups and hearty stews. Produces a smooth, glossy consistency without a starchy taste.</p>
+      <div class="use-tip">💡 Tip: Mix with cold water first, then add to simmering soup</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍜</div>
+      <h3>Noodles &amp; Dumplings</h3>
+      <p>Used in making translucent noodles and smooth dumpling wrappers. Gives an elastic, chewy bite that holds up when cooked.</p>
+      <div class="use-tip">💡 Tip: Combine with tapioca starch for extra chew</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍡</div>
+      <h3>Kakanin &amp; Rice Cakes</h3>
+      <p>Essential for traditional Filipino kakanin like palitaw, kutsinta, and bilo-bilo. Gives a soft, sticky, chewy texture.</p>
+      <div class="use-tip">💡 Tip: Use pure taro starch for clearer, softer kutsinta</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🍱</div>
+      <h3>Stir-Fry Sauces</h3>
+      <p>Creates that glossy, restaurant-style sauce coating in stir-fries. Seals in flavors while giving each piece a beautiful sheen.</p>
+      <div class="use-tip">💡 Tip: 1 tsp dissolved in 2 tbsp water per serving</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🧆</div>
+      <h3>Crispy Coatings</h3>
+      <p>Mixed into batters for fried chicken, fish, and vegetables to achieve an extra-crispy crust that stays crunchy.</p>
+      <div class="use-tip">💡 Tip: Replace 30% of breading flour with taro starch</div>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🫙</div>
+      <h3>Gravies &amp; Fillings</h3>
+      <p>Perfect for creamy gravies and fruit pie fillings. Holds texture even after cooling and reheating.</p>
+      <div class="use-tip">💡 Tip: Use 1.5x less taro starch compared to cornstarch</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="guide-section">
+  <div class="guide-header">
+    <div class="section-eyebrow">Quick Guide</div>
+    <h2 class="section-title">How to Use Taro Starch</h2>
+  </div>
+  <div class="guide-steps">
+    <div class="guide-step">
+      <div class="step-circle">1</div>
+      <h4>Measure Your Amount</h4>
+      <p>Use 1–2 tablespoons per cup of liquid for thickening, or follow your recipe's flour substitution ratio.</p>
+    </div>
+    <div class="guide-step">
+      <div class="step-circle">2</div>
+      <h4>Mix with Cold Liquid</h4>
+      <p>Always dissolve taro starch in cold water first to avoid lumps. Never add directly to hot liquids.</p>
+    </div>
+    <div class="guide-step">
+      <div class="step-circle">3</div>
+      <h4>Add &amp; Stir</h4>
+      <p>Add the slurry to your dish while stirring constantly. Heat activates the thickening power.</p>
+    </div>
+    <div class="guide-step">
+      <div class="step-circle">4</div>
+      <h4>Enjoy the Result</h4>
+      <p>Your dish will have a silky, glossy finish and the perfect texture — every single time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPE IDEAS -->
+<section class="recipes-section" id="recipes">
+  <div class="recipes-header">
+    <div class="section-eyebrow">Recipe Ideas</div>
+    <h2 class="section-title">What You Can Make</h2>
+    <p class="section-body">Here are just some of the delicious things our customers create with our taro starch.</p>
+  </div>
+  <div class="recipes-grid">
+    <div class="recipe-chip"><div class="rc-icon">🧁</div><h4>Ube Cupcakes</h4><p>Soft &amp; moist crumb</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🍮</div><h4>Leche Flan</h4><p>Silky smooth custard</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🍡</div><h4>Kutsinta</h4><p>Sticky rice cake</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🍜</div><h4>Glass Noodles</h4><p>Translucent &amp; chewy</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🍗</div><h4>Crispy Fried Chicken</h4><p>Shattering crust</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🥧</div><h4>Buko Pie Filling</h4><p>Thick &amp; glossy</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🍪</div><h4>Polvoron</h4><p>Crumbly &amp; delicate</p></div>
+    <div class="recipe-chip"><div class="rc-icon">🫕</div><h4>Kare-Kare Sauce</h4><p>Rich &amp; thick</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow">Order Today</div>
+    <h2 class="section-title">Request a Quote</h2>
+    <p class="section-body">Bulk orders, custom packaging, and nationwide delivery available. Fill out the form and we'll get back to you within 24 hours.</p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field"><label for="name">Full Name</label><input type="text" id="name" placeholder="Your name" required/></div>
+        <div class="form-field"><label for="company">Business / Company</label><input type="text" id="company" placeholder="Your business name"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label for="email">Email</label><input type="email" id="email" placeholder="email@example.com" required/></div>
+        <div class="form-field"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+63 900 000 0000"/></div>
+      </div>
+      <div class="form-field">
+        <label for="qty">Quantity Needed</label>
+        <select id="qty">
+          <option value="">Select quantity range...</option>
+          <option>Small (1–10 kg)</option>
+          <option>Medium (10–50 kg)</option>
+          <option>Large (50–200 kg)</option>
+          <option>Bulk (200 kg and above)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="message">How will you use the starch?</label>
+        <textarea id="message" placeholder="e.g. baking cakes, making kutsinta, cooking sauces..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Inquiry →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong>Starch Supplier</strong> · Premium Taro Starch · Philippines · All rights reserved.</p>
+</footer>
+
+<script>
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = "Sent! We'll contact you soon ✓";
+    btn.style.background = '#2E7D32';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
